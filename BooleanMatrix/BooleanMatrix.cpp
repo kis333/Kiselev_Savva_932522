@@ -46,6 +46,24 @@ uint32_t BooleanMatrix::getColumnsCount() const
     return matrixData_[0].getBitsCount();
 }
 
+void BooleanMatrix::input()
+{
+    uint32_t numRows, numCols;
+    std::cout << "rows cols: ";
+    std::cin >> numRows >> numCols;
+
+    BooleanMatrix tmp(numRows, numCols, false);
+    for (uint32_t i = 0; i < numRows; ++i)
+        for (uint32_t j = 0; j < numCols; ++j)
+        {
+            char c;
+            std::cin >> c;
+            tmp.matrixData_[i][j] = (c == '1');
+        }
+
+    *this = tmp;
+}
+
 
 void BooleanMatrix::swap(BooleanMatrix& other) noexcept
 {
