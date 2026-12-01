@@ -150,6 +150,10 @@ int main()
     u ^= v;
     std::cout << "u ^= v:\n" << u;
 
+    std::cout << ("22.1 input");
+    BooleanMatrix i;
+    i.input();
+    std::cout << i;
 
     std::cout << ("23. operator~");
     std::cout << "m3:\n" << m3;
