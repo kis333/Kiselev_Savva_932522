@@ -19,6 +19,7 @@ public:
     BooleanMatrix& operator=(BooleanMatrix&&) noexcept = default;
 
     void outputToConsole() const;
+    void input();
 
     uint32_t getRowsCount() const;
     uint32_t getColumnsCount() const;
