@@ -162,6 +162,11 @@ public:
 
     LinkedList operator+(const LinkedList& other) const;
     LinkedList& operator+=(const LinkedList& other);
+    template<typename U>
+    friend std::ostream& operator<<(std::ostream& os, const LinkedList<U>& list);
+
+    template<typename U>
+    friend std::istream& operator>>(std::istream& is, LinkedList<U>& list);
 
 private:
 
