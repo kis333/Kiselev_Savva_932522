@@ -5,6 +5,12 @@
 int main()
 {
 
+    LinkedList<int> l5;
+    std::cout << "Enter number of elements: ";
+    std::cin >> l5;
+
+    std::cout << "List: " << l5 << "\n";
+
     LinkedList<int> l;
     l.input();
     std::cout << "List: ";
