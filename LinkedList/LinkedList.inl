@@ -255,13 +255,13 @@ void LinkedList<ItemType>::removeByKey(const ItemType& key)
 }
 
 template<typename ItemType>
-void LinkedList<ItemType>::erase(Iterator pos)
+LinkedList<ItemType>::Iterator LinkedList<ItemType>::erase(Iterator pos)
 {
-    if (pos == end()) return;
-    ListNode* cur = pos.getNode();
+    if (pos == end()) return end();
 
+    ListNode* cur = pos.getNode();
+    ListNode* nextNode = cur->getLinkToNext();   
     ListNode* prevNode = cur->getLinkToPrev();
-    ListNode* nextNode = cur->getLinkToNext();
 
     if (prevNode) prevNode->setLinkToNext(nextNode);
     else          head_ = nextNode;
@@ -271,17 +271,16 @@ void LinkedList<ItemType>::erase(Iterator pos)
 
     delete cur;
     size_--;
+
+    return Iterator(nextNode);   
 }
 
 template<typename ItemType>
 void LinkedList<ItemType>::eraseRange(Iterator first, Iterator last)
+
 {
     while (first != last)
-    {
-        Iterator tmp = first;
-        ++first;
-        erase(tmp);
-    }
+        first = erase(first);
 }
 
 
@@ -418,6 +417,19 @@ LinkedList<ItemType> LinkedList<ItemType>::slice(Iterator first, Iterator last) 
     for (ConstIterator it = cbegin(); it != cend(); ++it)
         res.addToTail(*it);
     return res;
+}
+
+template<typename ItemType>
+void LinkedList<ItemType>::removeeven()
+{
+    Iterator it = begin();
+    while (it != end())
+    {
+        if (*it % 2 == 0)
+            it = erase(it);   
+        else
+            ++it;            
+    }
 }
 
 template<typename ItemType>
