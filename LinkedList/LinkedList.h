@@ -141,7 +141,7 @@ public:
     void removeFromTail();
     void removeAtPosition(uint32_t position);
     void removeByKey(const ItemType& key);
-    void erase(Iterator pos);
+    Iterator erase(Iterator pos);
     void eraseRange(Iterator first, Iterator last);
 
     void sort();
@@ -150,6 +150,7 @@ public:
     void output() const;
     void input();
     void reverse();
+    void removeeven();
 
     int count(const ItemType& key) const;
     bool counts(const ItemType& key) const;
