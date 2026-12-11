@@ -461,3 +461,28 @@ void LinkedList<ItemType>::reverse() {
     std::swap(head_, tail_);
 
 }
+
+template<typename ItemType>
+std::ostream& operator<<(std::ostream& os, const LinkedList<ItemType>& list)
+{
+    for (auto it = list.cbegin(); it != list.cend(); ++it)
+        os << *it << " ";
+    return os;
+}
+
+template<typename ItemType>
+std::istream& operator>>(std::istream& is, LinkedList<ItemType>& list)
+{
+    list.clear();
+
+    uint32_t n;
+    is >> n;
+
+    for (uint32_t i = 0; i < n; ++i)
+    {
+        ItemType x;
+        is >> x;
+        list.addToTail(x);
+    }
+    return is;
+}
