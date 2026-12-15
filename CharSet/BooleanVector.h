@@ -14,6 +14,7 @@ public:
 
     virtual ~BooleanVector();                    
     virtual void print(std::ostream& os) const;
+    virtual void input();
 
     BooleanVector& operator=(const BooleanVector& other);
 
