@@ -21,6 +21,18 @@ CharSet& CharSet::operator=(const CharSet& other)
     return *this;
 }
 
+void CharSet::input()
+{
+    std::string line;
+    if (!std::getline(std::cin, line))
+        return;
+
+    setAll(false);              
+
+    for (char c : line)
+        *this += c;
+}
+
 int CharSet::cntInRange(const char lo, const char hi) const {
     int cnt = 0;
     for (uint32_t i = static_cast<uint8_t>(lo); i <= static_cast<uint8_t>(hi); ++i)
