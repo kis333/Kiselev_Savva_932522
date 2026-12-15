@@ -17,6 +17,7 @@ public:
     void toHighRegistr();
 
     void print(std::ostream& os) const override;
+    void input() override;
 
     bool contains(char c) const;
     
