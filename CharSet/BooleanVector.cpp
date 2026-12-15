@@ -2,6 +2,7 @@
 #include <cstring>
 #include <stdexcept>
 #include <algorithm>
+#include <string>
 
 
 BooleanVector::BooleanVector() = default;
@@ -21,6 +22,14 @@ BooleanVector::BooleanVector(const uint32_t numBits, const bool initialValue)
 void BooleanVector::outputToConsole() const
 {
     print(std::cout);   
+}
+void BooleanVector::input()
+{
+    std::string bitString;
+    if (!(std::cin >> bitString))
+        return;
+
+    *this = BooleanVector(bitString.c_str());
 }
 
 BooleanVector::~BooleanVector() { delete[] vectorData_; }
