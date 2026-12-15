@@ -10,6 +10,9 @@ int main()
     a5.toHighRegistr();
     std::cout << "a5 = "; a5.outputToConsole();
     std::cout << "  cardinality=" << a5.getCardinality() << "\n";
+    CharSet ggg;
+    ggg.input();
+    std::cout << ggg << "\n";
 
     CharSet h1;
     CharSet h2;
